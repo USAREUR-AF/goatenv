@@ -120,6 +120,8 @@ cd goatcore && python3 ops/scripts/goatlite-render.py --site example-internet --
 
 `--verify` checks that the rendered values are the internet ones: ACME on, the public apex as the zone, the relays' addresses, mesh-only routes, and every secret a lookup under your store.
 
+These commands need Python only, not `goatbuilder`. `goatcore.ref` is a `goatcore/v<version>` release, and no `goatbuilder` release runs over a checkout of it: from 0.11.0 on, `goatbuilder` runs only from a checkout of `main` or of its own release tag, `goatbuilder/v<version>`, and refuses any other checkout with F-586 ("releases run from a main checkout, or from a checkout exactly at goatbuilder/v<version>, the release of this goatbuilder"); earlier releases run only from a `main` checkout. To run `goatbuilder` (`doctor`, `standup --dry-run`) over your own environment, check goatcore out at the tag of the `goatbuilder` release you use, as [goatlite, the first goatnet](https://github.com/usareur-af/goatcore/blob/main/docs/tutorials/00-goatlite.md) section 1 does, and render your four facts there.
+
 To make your own, change all four facts in `goatlite.yaml`, including the name, then follow [goatlite, the first goatnet](https://github.com/usareur-af/goatcore/blob/main/docs/tutorials/00-goatlite.md). The names `zagros` and `example-internet` belong to these examples: their root certificates are here and their keys are not, so a render under either name refuses with "half a CA exists". The walkthrough with recorded output to compare against is [`usareur-af/hello-galaxy-goatenv`](https://github.com/usareur-af/hello-galaxy-goatenv).
 
 ## Licence
